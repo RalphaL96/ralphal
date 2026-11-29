@@ -4,9 +4,10 @@ import * as THREE from 'three';
 const OBRAS = [
     { id: 'handfull', titulo: 'HANDFULL', aspect: 928 / 768 },
     { id: 'mouthfull', titulo: 'MOUTHFULL', aspect: 928 / 768 },
-    { id: 'bocallena', titulo: 'Bocallena Corazón Colorido', aspect: 1024 / 768 }
+    { id: 'bocallena', titulo: 'Bocallena Corazón Colorido', aspect: 1024 / 768 },
+    { id: 'frequenz', titulo: 'Frequenz in Awareness', aspect: 1482 / 768 }
 ];
-const V = '16';
+const V = '17';
 
 let busy = false;
 async function abrir() {
@@ -15,7 +16,7 @@ async function abrir() {
     ov.className = 'ar-overlay';
     ov.innerHTML = '<div class="ar-stage"></div>' +
         '<div class="ar-top"><span class="ar-title" aria-live="polite">Apunta a una obra</span><button type="button" class="ar-close" aria-label="Cerrar la cámara">Cerrar</button></div>' +
-        '<p class="ar-help">HANDFULL · MOUTHFULL · Bocallena<br>Usa la pintura real o su imagen en otra pantalla.</p>' +
+        '<p class="ar-help">HANDFULL · MOUTHFULL · Bocallena · Frequenz<br>Usa la pintura real o su imagen en otra pantalla.</p>' +
         '<p class="ar-status">Cargando la cámara…</p>';
     document.body.appendChild(ov); document.body.classList.add('sense-lock');
     const stage = ov.querySelector('.ar-stage'), title = ov.querySelector('.ar-title'), status = ov.querySelector('.ar-status');

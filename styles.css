@@ -1419,7 +1419,7 @@ model-viewer:not(:defined) .ar-btn { display: none; }
    GALERÍA VIVA · Abstracción Emocional
    ========================================================= */
 .sala { padding: 1rem var(--section-px) 4rem; background: radial-gradient(ellipse at 50% 0%, #15111c 0%, var(--color-black) 70%); }
-.sala-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; max-width: 1180px; margin: 0 auto; padding-top: 2rem; }
+.sala-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 2.6vw, 2.75rem); align-items: end; max-width: 1180px; margin: 0 auto; padding-top: 2rem; }
 .obra { display: grid; gap: 1.1rem; justify-items: center; }
 .obra-frame { position: relative; display: block; width: 100%; max-width: 340px; padding: 0; border: 10px solid #111; outline: 1px solid rgba(245,245,245,.12); background: #000; cursor: pointer; box-shadow: 0 30px 60px -20px rgba(138,43,226,.35), 0 18px 30px -12px rgba(0,0,0,.9); transition: transform .5s ease, box-shadow .5s ease; }
 .obra-frame img, .obra-frame video { display: block; width: 100%; height: auto; }
@@ -1431,6 +1431,7 @@ model-viewer:not(:defined) .ar-btn { display: none; }
 .placa { text-align: center; display: grid; gap: .15rem; font-size: .8rem; color: rgba(245,245,245,.6); }
 .placa b { font-family: var(--font-secondary); font-size: 1rem; text-transform: uppercase; color: var(--color-white); letter-spacing: .04em; }
 .placa .estado { color: var(--color-violet); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .7rem; margin-top: .2rem; }
+.placa .estado a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .sala-note { max-width: 720px; margin: 3rem auto 0; text-align: center; color: rgba(245,245,245,.6); font-size: .92rem; }
 
 .ar-gal { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; padding: 4rem var(--section-px); border-top: 1px solid rgba(245,245,245,.1); }
@@ -1456,6 +1457,7 @@ model-viewer:not(:defined) .ar-btn { display: none; }
 .ar-status:empty { display: none; }
 
 @media (max-width: 900px) { .ar-gal { grid-template-columns: 1fr; } }
+@media (max-width: 1040px) { .sala-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
     .sala-wall { grid-template-columns: 1fr; gap: 2.5rem; }
     .obra-frame { max-width: 65%; }
