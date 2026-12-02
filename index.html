@@ -1669,6 +1669,18 @@ cam.position.copy(ST.umbral.p);look.copy(ST.umbral.l);resize();ui();requestAnima
 let MX=0,MY=0,PX=0,PY=0;
 let LM=-1e9;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;LM=performance.now();MX=e.clientX/innerWidth*2-1;MY=e.clientY/innerHeight*2-1});
 document.addEventListener('mouseleave',()=>{MX=0;MY=0});
+const HOVER_Q=matchMedia('(hover: hover)');
+/* ---------- parallax con giroscopio (móvil) ---------- */
+let GY=false,gB=null,gG=null;
+function onTilt(e){if(e.beta==null||e.gamma==null)return;let b=e.beta,g=e.gamma;const an=((screen.orientation&&screen.orientation.angle)??window.orientation??0);
+ if(an===90){[b,g]=[-g,b]}else if(an===-90||an===270){[b,g]=[g,-b]}
+ if(gB===null){gB=b;gG=g}gB+=(b-gB)*.006;gG+=(g-gG)*.006;
+ const cl=x=>Math.max(-1,Math.min(1,x));MX=cl((g-gG)/22);MY=cl((b-gB)/22);LM=performance.now();GY=true}
+function startTilt(){if(startTilt.on)return;startTilt.on=1;addEventListener('deviceorientation',onTilt)}
+if(!HOVER_Q.matches&&'DeviceOrientationEvent' in window){
+ if(typeof DeviceOrientationEvent.requestPermission==='function'){const ask=()=>{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')startTilt()}).catch(()=>{});removeEventListener('touchend',ask)};addEventListener('touchend',ask,{passive:true})}
+ else startTilt()}
+
 let hoverArch=null,selArch=null,hoverContact=false;
 const OVK=['lab','proj','live'];
 const G={models:[]},ORDER={},ARCH={},HOVER=matchMedia('(hover: hover)').matches;
@@ -1855,13 +1867,13 @@ let last=performance.now();
 function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;step(dt);
  const open=cur==='nucleo'&&!anim;
  if(G.hero){const h=G.hero,u=h.mat.uniforms,at=cur==='nucleo'&&!anim;u.op.value+=((at?1:0)-u.op.value)*Math.min(1,dt*2.5);h.glow.material.opacity=u.op.value*(HOVER?.55:.3);
-  h.t+=dt;let want=h.i;if(at){if(HOVER&&performance.now()-LM<2500)want=(MY<0?0:2)+(MX<0?0:1);else if(h.t>4.5)want=(h.i+1)%4}
+  h.t+=dt;let want=h.i;if(at){if((HOVER||GY)&&performance.now()-LM<2500)want=(MY<0?0:2)+(MX<0?0:1);else if(h.t>4.5)want=(h.i+1)%4}
   if(want!==h.i&&h.tex[want]&&u.mixv.value>=1){u.tA.value=h.tex[h.i];u.tB.value=h.tex[want];u.mixv.value=0;h.i=want;h.t=0}
   u.mixv.value=Math.min(1,u.mixv.value+dt*1.8);
   if(!reduce){h.hg.rotation.y=PX*.24;h.hg.rotation.x=PY*.14;h.hg.position.x=PX*.3;h.glow.position.set(PX*1.6,-PY*1.6,.05)}}
  {const T=performance.now()/1000;G.models.forEach((m,i)=>{m.rotation.y=(reduce?0:Math.sin(T*.35+i)*.55)+PX*.5;m.rotation.x=PY*.08})}
  for(const k of OVK){const s=ST[cur],on=s&&s.ov===k;ROOMS[k].items.forEach((it,i)=>{const f=it.frame;if(!f||!f.userData.base)return;const to=on&&(i===ovSel||i===ovHover)?1:0;f.userData.k+=(to-f.userData.k)*Math.min(1,dt*7);const kk=f.userData.k;f.position.copy(f.userData.base);f.position.z+=kk*1.1;f.scale.setScalar(1+kk*.07)})}
- if(G.iris){let tx,ty;if(HOVER&&performance.now()-LM<4000){cam.updateMatrixWorld();const v=V(G.core.position.x,G.core.position.y,0).project(cam);tx=Math.max(-.78,Math.min(.78,(MX-v.x)*1.4));ty=Math.max(-.3,Math.min(.3,(-MY-v.y)*.9))}else{const T=performance.now()/1000;tx=reduce?0:Math.sin(T*.5)*.5;ty=reduce?0:Math.sin(T*.37)*.18}
+ if(G.iris){let tx,ty;if((HOVER||GY)&&performance.now()-LM<4000){cam.updateMatrixWorld();const v=V(G.core.position.x,G.core.position.y,0).project(cam);tx=Math.max(-.78,Math.min(.78,(MX-v.x)*1.4));ty=Math.max(-.3,Math.min(.3,(-MY-v.y)*.9))}else{const T=performance.now()/1000;tx=reduce?0:Math.sin(T*.5)*.5;ty=reduce?0:Math.sin(T*.37)*.18}
   if(!isFinite(tx))tx=0;if(!isFinite(ty))ty=0;if(!isFinite(G.iris.position.x))G.iris.position.x=0;if(!isFinite(G.iris.position.y))G.iris.position.y=0;
   G.iris.position.x+=(tx-G.iris.position.x)*Math.min(1,dt*6);G.iris.position.y+=(ty-G.iris.position.y)*Math.min(1,dt*6);G.iris.position.z=.06}
  G.orbits.forEach((o,i)=>{if(!reduce)o.s.rotation.z+=dt*o.o.sp;const sc=open?1.28:.62;o.g.scale.setScalar(o.g.scale.x+(sc-o.g.scale.x)*Math.min(1,dt*2.5));
