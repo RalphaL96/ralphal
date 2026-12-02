@@ -1751,7 +1751,7 @@ function ui(){const s=ST[cur],seq=ORDER[s.zone],i=seq.indexOf(cur),K=RK();
  $('#where').innerHTML=cur==='bif'?'<b>Bifurcación</b> · ← → elige la sala · ↑ entra':'<b>'+esc(s.where)+'</b>';$('#intro').style.opacity=cur==='umbral'?1:0;
  const ch=$('#choices');ch.innerHTML='';
  if(cur==='bif')K.forEach((k,j)=>{const b=document.createElement('button');b.className='choice';b.textContent=ROOMS[k].name;b.onclick=()=>{bifSel=j;goTo(ORDER[k][0])};b.onmouseenter=()=>setBif(j);b.onfocus=()=>setBif(j);ch.appendChild(b)});
- if(s.zone!=='hub'){const b=document.createElement('button');b.textContent='Volver al núcleo';b.onclick=()=>goTo('nucleo');ch.appendChild(b)}
+ if(s.zone!=='hub'){const b=document.createElement('button');b.textContent='Ver otras salas';b.onclick=()=>{bifSel=Math.max(0,RK().indexOf(s.zone));goTo('bif')};ch.appendChild(b)}
  $('#prev').textContent='↓ Atrás';$('#prev').disabled=cur==='umbral';$('#next').disabled=false;
  $('#next').textContent=cur==='umbral'?'Entrar ↑':cur==='bif'?'':(s.zone!=='hub'&&i===seq.length-1?'Volver a la bifurcación ↑':'Avanzar ↑');
  if(s.ov){$('#where').innerHTML='<b>'+esc(ROOMS[s.ov].name)+'</b> · '+(isMobile()?'toca una pieza':'pasa el cursor o usa ← → · clic o ↑ abre');$('#prev').textContent='↓ Bifurcación';$('#next').textContent='Abrir ↑'}
