@@ -1422,8 +1422,8 @@ const ROOMS={
   {sale:true,t:'Frequenz in Awareness',k:'Técnicas mixtas · 21 × 40 cm · 2026',d:'Con su capa de realidad aumentada en ralphal-ar.',img:'art/frequenz.jpg',ar:1100/565,arv:[{src:'art/ar/frequenz.mp4'}],detail:{video:'art/ar/frequenz.mp4',poster:'art/ar/fq.jpg',process:'Fondo en degradado de aerosol, del amarillo neón al azul. Encima, líneas a marcador en negro, turquesa, violeta y dorado. El ojo verde es el centro de la pieza. Tiene una capa de realidad aumentada animada en ralphal-ar con el estilo Inmersión: la cámara entra por el ojo y recorre la pintura.',link:'https://ralphal-ar.vercel.app/',gallery:[['art/d/fna4.jpg','El ojo y las bandas paralelas'],['art/d/fna3.jpg','Líneas a marcador sobre el degradado'],['art/d/fna2.jpg','Esquina: dorado, turquesa y azul'],['art/d/fna1.jpg','El canto del lienzo'],['art/d/fna0.jpg','La obra completa'],['art/d/fna6.jpg','Vista en el taller']]}},
   {sale:true,t:'ResolVXer',k:'Técnicas mixtas · 15 × 21 cm · 2025',d:'Las líneas negras siguen sobre el passe-partout. Con su capa AR en ralphal-ar.',img:'art/resolvxer.jpg',ar:1100/799,arv:[{src:'art/ar/resolvxer-fondo.mp4',w:1.56,h:2.08,off:[0,.025,.001]},{src:'art/ar/resolvxer-surfista.mp4',w:.605,h:.806,off:[0,0,.416],key:[38,244,45]}],detail:{video:'media/galeria/resolvxer.mp4',poster:'art/ar/rf.jpg',process:'Las líneas negras no se detienen en el borde: siguen sobre el passe-partout. En ralphal-ar la obra se anima en dos capas: el fondo de olas en movimiento, sin el surfista, y encima el surfista como video con transparencia.',link:'https://ralphal-ar.vercel.app/',gallery:[['art/resolvxer.jpg','La obra completa'],['art/d/surfer.png','Capa AR: el surfista, recortado con transparencia']]}},
   {sold:true,t:'Boca llena, corazón colorido',k:'Aerosol, acrílicos y marcadores · 36 × 46 cm · 2025',d:'Pieza única. Con su capa de realidad aumentada en ralphal-ar.',img:'art/boca.jpg',ar:1100/825,arv:[{src:'art/d/boca.mp4'}],detail:{link:'https://ralphal-ar.vercel.app/',video:'art/d/boca.mp4',poster:'art/d/boca_poster.jpg',gallery:[['art/boca.jpg','La obra completa']]}},
-  {"priv": true, "t": "HANDFULL", "k": "Serie Betrayed Senses · colección privada", "d": "Pintura con capa viva en realidad aumentada. HANDFULL y MOUTHFULL forman Betrayed Senses, una serie gemela donde la mano y la boca traicionan a los sentidos que deberían representar. Ambas tienen propietario y viven en una colección privada.", "img": "media/galeria/handfull.jpg", "ar": 1.2083, "arv": [{"src": "media/galeria/handfull.mp4"}], "link": "https://ralphal-ar.vercel.app/", "detail": {"video": "media/galeria/handfull.mp4", "poster": "media/galeria/handfull.jpg"}},
-  {"priv": true, "t": "MOUTHFULL", "k": "Serie Betrayed Senses · colección privada", "d": "Pintura con capa viva en realidad aumentada. HANDFULL y MOUTHFULL forman Betrayed Senses, una serie gemela donde la mano y la boca traicionan a los sentidos que deberían representar. Ambas tienen propietario y viven en una colección privada.", "img": "media/galeria/mouthfull.jpg", "ar": 1.2083, "arv": [{"src": "media/galeria/mouthfull.mp4"}], "link": "https://ralphal-ar.vercel.app/", "detail": {"video": "media/galeria/mouthfull.mp4", "poster": "media/galeria/mouthfull.jpg"}},
+  {"priv": true, "pair": "Betrayed Senses", "t": "HANDFULL", "k": "Serie Betrayed Senses · colección privada", "d": "Pintura con capa viva en realidad aumentada. HANDFULL y MOUTHFULL forman Betrayed Senses, una serie gemela donde la mano y la boca traicionan a los sentidos que deberían representar. Ambas tienen propietario y viven en una colección privada.", "img": "media/galeria/handfull.jpg", "ar": 1.2083, "arv": [{"src": "media/galeria/handfull.mp4"}], "link": "https://ralphal-ar.vercel.app/", "detail": {"video": "media/galeria/handfull.mp4", "poster": "media/galeria/handfull.jpg"}},
+  {"priv": true, "pairOf": "Betrayed Senses", "t": "MOUTHFULL", "k": "Serie Betrayed Senses · colección privada", "d": "Pintura con capa viva en realidad aumentada. HANDFULL y MOUTHFULL forman Betrayed Senses, una serie gemela donde la mano y la boca traicionan a los sentidos que deberían representar. Ambas tienen propietario y viven en una colección privada.", "img": "media/galeria/mouthfull.jpg", "ar": 1.2083, "arv": [{"src": "media/galeria/mouthfull.mp4"}], "link": "https://ralphal-ar.vercel.app/", "detail": {"video": "media/galeria/mouthfull.mp4", "poster": "media/galeria/mouthfull.jpg"}},
   {sale:true,t:'Heredado e iluminado',k:'Obra',d:'Ficha por completar: técnica, medidas y año.',img:'art/heredado.jpg',ar:1100/798},
   {sale:true,t:'¡Vuela!',k:'Obra digital · 2025 · título provisional',d:'Ficha por completar: título, técnica y medidas.',img:'art/vuela.jpg',ar:1100/768},
   {"t": "Abstracción Emocional", "k": "Obra de autor · Pintura + AR / mapping", "d": "Lienzos que revelan una capa en movimiento al mirarlos con el teléfono o bajo luz proyectada.", "img": "media/ae/ae-mesa.jpg", "ar": 2.1622, "arv": [{"src": "media/ae/ae-mesa.mp4"}], "pg": "abstraccion-emocional"}]},
@@ -1573,16 +1573,19 @@ for(const [key,rm] of Object.entries(ROOMS)){if(OVK.includes(key)){buildOverview
  const nm=textSprite(rm.name,72,.6);nm.position.set(cx,8.8,cz-D/2);scene.add(nm);
  const dz=front-7;card(RW,dz-cz,3.4,rm);
  addSt(key+':0',{p:V(cx-1.5,3.3,dz),l:V(cx+Wd/2,3.3,dz),e:V(cx,3.3,front+4),where:rm.name+' · la sala',zone:key,hue:rm.hue,room:key});
- rm.items.forEach((it,i)=>{it.key=key;it.i=i;const ar=it.ar||1.25,h=2.9,w=h/ar,x=cx-Wd/2,z=front-8-i*5.5,ry=PI/2;
+ let zc=front-8,prevF=null;const NS=rm.items.filter((t,j)=>!(t.pairOf&&j>0&&rm.items[j-1].pair===t.pairOf)).length;let si=0;
+ rm.items.forEach((it,i)=>{it.key=key;it.i=i;const ar=it.ar||1.25,h=2.9,w=h/ar,x=cx-Wd/2,ry=PI/2;const second=!!(it.pairOf&&i>0&&rm.items[i-1].pair===it.pairOf),first=!!(it.pair&&rm.items[i+1]&&rm.items[i+1].pairOf===it.pair);
+  let z,y=3.1;if(second){z=prevF.z-prevF.w/2-w/2+.04;y=3.1+h*.11}else{if(i>0)zc-=5.5;z=zc;if(first){const w2=h/(rm.items[i+1].ar||1.25);z=zc+(w2-.04)/2;y=3.1-h*.11;zc-=(w+w2)/2}}
   const tex=it.img?tl.load(it.img):artTex(it.h,i*97+key.length*13+7,ar);if(tex.anisotropy!==undefined)tex.anisotropy=4;
   const f=new R.Group(),m=new R.Mesh(new R.PlaneGeometry(w,h),new R.MeshBasicMaterial({map:tex}));f.add(m);
   const FW={o:V(0,0,0),u:V(1,0,0),v:V(0,1,0),n:V(0,0,1),parent:f};SEED=i*13+5;
   pen(lineP(FW,-w/2-.25,-h/2-.22,w/2+.3,-h/2-.25,.03),.7,f);pen(lineP(FW,w/2+.25,-h/2-.35,w/2+.22,h/2+.25,.02),.7,f);
   pen(lineP(FW,w/2+.35,h/2+.24,-w/2-.25,h/2+.22,.03),.7,f);pen(lineP(FW,-w/2-.22,h/2+.3,-w/2-.25,-h/2-.25,.02),.7,f);
-  f.position.set(x,3.1,z);f.rotation.y=ry;f.translateZ(.12);scene.add(f);
-  const id=key+':'+(i+1);m.userData={go:id,item:it};hits.push(m);it.frame=f;it.fw=w;it.fh=h;
-  if(it.arv)mText(FW,-w/2-.2,-h/2-.62,HOVER?'✦ AR · pasa el cursor':'✦ AR',.3,.75);
-  addSt(id,{p:V(x+5.4,3.1,z),l:f.position.clone(),where:rm.name+' · '+(i+1)+' de '+n+' · '+it.t,zone:key,item:it,hue:rm.hue})})}
+  f.position.set(x,y,z);f.rotation.y=ry;f.translateZ(.12);scene.add(f);
+  if(!second)si++;const id=key+':'+(second?i:i+1);m.userData={go:id,item:it};hits.push(m);it.frame=f;it.fw=w;it.fh=h;prevF={z,w};
+  if(it.arv&&!second)mText(FW,-w/2-.2,-h/2-.62,HOVER?(first?'✦ AR · pasa el cursor por cada obra':'✦ AR · pasa el cursor'):'✦ AR',.3,.75);
+  if(second){const S=ST[id],c=S.l.clone().add(f.position).multiplyScalar(.5);c.z-=1.7;c.y=3.1;S.l=c;S.p=V(x+7.4,3.1,c.z);S.where=rm.name+' · '+si+' de '+NS+' · '+rm.items[i-1].t+' + '+it.t+' · '+it.pairOf;S.pair=[rm.items[i-1],it]}
+  else addSt(id,{p:V(x+5.4,3.1,z),l:f.position.clone(),where:rm.name+' · '+si+' de '+NS+' · '+it.t,zone:key,item:it,hue:rm.hue})})}
 
 /* suelo: camino punteado, como en tus obras */
 const FLOOR=o=>({o,u:V(1,0,0),v:V(0,0,-1),n:V(0,1,0)});
@@ -1661,7 +1664,7 @@ const orbits=ORB.map((o,i)=>{const g=new R.Group(),s=new R.Group();g.rotation.se
 addSt('umbral',{p:V(0,2.8,40),l:V(0,5.2,22),where:'Umbral',zone:'hub'});
 addSt('nucleo',{p:V(0,3.6,15),l:V(0,3.4,0),where:'Núcleo · quién es Ralpha L.',zone:'hub'});
 addSt('bif',{p:V(0,3.6,-21),l:V(0,3.8,-36),where:'Bifurcación · elige una sala',zone:'hub'});
-ORDER.hub=['umbral','nucleo','bif'];for(const k in ROOMS)ORDER[k]=ROOMS[k].ov?[k+':v']:ROOMS[k].items.map((_,i)=>k+':'+(i+1));
+ORDER.hub=['umbral','nucleo','bif'];for(const k in ROOMS)ORDER[k]=ROOMS[k].ov?[k+':v']:ROOMS[k].items.map((_,i)=>k+':'+(i+1)).filter(id=>ST[id]);
 
 Object.assign(G,{core,orbits,fill,iris});
 cam.position.copy(ST.umbral.p);look.copy(ST.umbral.l);resize();ui();requestAnimationFrame(loop);fromHash();
@@ -1699,6 +1702,7 @@ function arStart(it){if(AR.on===it)return;arStop();AR.on=it;
 function arStop(){if(!AR.on)return;AR.on.l3.forEach(l=>{l.m.userData.to=0;l.v.pause()});AR.on=null}
 function arTick(dt){for(const k in ROOMS)ROOMS[k].items.forEach(it=>{if(!it.l3)return;it.l3.forEach(({m})=>{if(!m.visible)return;const to=m.userData.to||0,u=m.material.uniforms;
  let o=u?u.op.value:m.material.opacity;o+=(to-o)*Math.min(1,dt*5);if(u)u.op.value=o;else m.material.opacity=o;if(!to&&o<.02)m.visible=false})})}
+function stId(k,i){const its=ROOMS[k].items,t=its[i];return k+':'+(t&&t.pairOf&&i>0&&its[i-1].pair===t.pairOf?i:i+1)}
 function addSt(id,o){ST[id]=Object.assign({id},o)}
 
 /* ---------- tránsito tipo Inmersión ---------- */
@@ -1764,7 +1768,7 @@ const panel=$('#panel');
 function closePanel(){panel.classList.remove('on');coreSel=-1}
 $('#close').onclick=closePanel;
 function openRoom(k){const rm=ROOMS[k];$('#pbody').innerHTML=`<h2>${esc(rm.name)}</h2><p class="hand">${esc(rm.desc)}</p><p class="k">${rm.items.length} piezas en la sala</p><div class="mosaic">${rm.items.map((it,i)=>`<button class="tile" data-i="${i}" aria-label="${esc(it.t)}">${it.img?`<img src="${esc(it.img)}" alt="" loading="lazy">`:`<span class="tsw" style="background:linear-gradient(135deg,hsl(${it.h[0]} 80% 55%),hsl(${it.h[1]} 80% 35%))"></span>`}<span class="tcap">${esc(it.t)}</span></button>`).join('')}</div>`;
- $('#pbody').querySelectorAll('.tile').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>rm.ov?openDetail(k,i):goTo(k+':'+(i+1));b.onmouseenter=()=>{if(rm.ov&&ST[cur]&&ST[cur].ov===k){ovHover=i}};b.onmouseleave=()=>{ovHover=-1}});panel.classList.add('on')}
+ $('#pbody').querySelectorAll('.tile').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>rm.ov?openDetail(k,i):goTo(stId(k,i));b.onmouseenter=()=>{if(rm.ov&&ST[cur]&&ST[cur].ov===k){ovHover=i}};b.onmouseleave=()=>{ovHover=-1}});panel.classList.add('on')}
 function openItem(it,room){const intro=room?`<p class="eyebrow" style="font:700 12px/1 Outfit,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--vi2);margin:0 0 8px">Sala · ${esc(room.name)}</p><p class="hand">${esc(room.desc)}</p>`:'';const top=it.img?`<img class="thumb" src="${esc(it.img)}" alt="${esc(it.t)}">`:`<div class="sw" style="background:linear-gradient(90deg,hsl(${it.h[0]} 85% 55%),hsl(${it.h[1]} 85% 45%))"></div>`;
  $('#pbody').innerHTML=`${intro}${top}<h2>${esc(it.t)}</h2><p class="k">${esc(it.k)}</p><p>${esc(it.d)}</p>${availHTML(it)}${it.link?`<p><a href="${esc(it.link)}">Abrir ${esc(it.t)}</a></p>`:''}<p class="more"><button id="seeDetail">Ver la página de la obra →</button></p>`;$('#seeDetail').onclick=()=>openDetail(it.key,it.i);panel.classList.add('on')}
 function openContact(){coreSel=-1;$('#pbody').innerHTML=`<h2>Contacto</h2>${CORE[3].b}`;bindCopy();panel.classList.add('on')}
@@ -1824,7 +1828,7 @@ function openDetail(key,i){const rm=ROOMS[key],it=rm.items[i];dCur=[key,i];
  enhanceOrig(det.querySelector('.orig'),it);
  det.hidden=false;det.scrollTop=0;closePanel();
  $('#dBack').onclick=closeDetail;$('#dPrev').onclick=()=>stepDetail(-1);$('#dNext').onclick=()=>stepDetail(1);
- const id=key+':'+(i+1);if(ST[id]&&!anim){cam.position.copy(ST[id].p);look.copy(ST[id].l);cur=id;ui()}
+ const id=stId(key,i);if(ST[id]&&!anim){cam.position.copy(ST[id].p);look.copy(ST[id].l);cur=id;ui()}
  const h='obra-'+slug(it.t);if(location.hash!=='#'+h){try{history.replaceState(null,'','#'+h)}catch(e){location.hash=h}}}
 function stepDetail(k){if(!dCur)return;const [key,i]=dCur,n=i+k;if(n>=0&&n<ROOMS[key].items.length){det.querySelectorAll('video').forEach(v=>v.pause());openDetail(key,n)}}
 function openRoomList(k){const rm=ROOMS[k];listKey=k;dCur=null;closePanel();
@@ -1853,7 +1857,7 @@ cv.addEventListener('click',e=>{const h=pick(e);if(!h)return;const u=h.object.us
  if(u.arch){goTo(ORDER[u.arch][0]);return}
  if(u.ov){openDetail(u.ov,u.item.i);return}
  if(u.core!==undefined){if(cur!=='nucleo')goTo('nucleo');else openCore(u.core)}
- else if(u.go){if(u.go===cur&&ST[cur].item)openDetail(ST[cur].item.key,ST[cur].item.i);else goTo(u.go)}});
+ else if(u.go){if(u.go===cur&&ST[cur].item){const it=u.item||ST[cur].item;openDetail(it.key,it.i)}else goTo(u.go)}});
 cv.addEventListener('mousemove',e=>{const h=pick(e);cv.style.cursor=h?'pointer':'default';hoverArch=h&&h.object.userData.arch||null;hoverContact=!!(h&&h.object.userData.contact);const it=h&&h.object.userData.item;if(h&&h.object.userData.ov){ovHover=it.i;setOv(it.i,true)}else{ovHover=-1;if(it&&it.arv&&!anim)arStart(it);else if(AR.on&&it!==AR.on)arStop()}});
 cv.addEventListener('mouseleave',()=>arStop());
 
