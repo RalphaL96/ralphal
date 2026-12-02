@@ -1573,7 +1573,7 @@ for(const [key,rm] of Object.entries(ROOMS)){if(OVK.includes(key)){buildOverview
  const nm=textSprite(rm.name,72,.6);nm.position.set(cx,8.8,cz-D/2);scene.add(nm);
  const dz=front-7;card(RW,dz-cz,3.4,rm);
  addSt(key+':0',{p:V(cx-1.5,3.3,dz),l:V(cx+Wd/2,3.3,dz),e:V(cx,3.3,front+4),where:rm.name+' · la sala',zone:key,hue:rm.hue,room:key});
- let zc=front-8,prevF=null;const PG=.36,EYE=.1415;/* díptico: aire ≈ 20 px entre marcos; los bordes inferiores de ambos ojos quedan a la misma altura */const NS=rm.items.filter((t,j)=>!(t.pairOf&&j>0&&rm.items[j-1].pair===t.pairOf)).length;let si=0;
+ let zc=front-8,prevF=null;const PG=.36,EYE=.207;/* díptico: aire ≈ 20 px; se unen donde el trazo de cada ojo toca el borde (HANDFULL 29,6 % · MOUTHFULL 71 % desde arriba) */const NS=rm.items.filter((t,j)=>!(t.pairOf&&j>0&&rm.items[j-1].pair===t.pairOf)).length;let si=0;
  rm.items.forEach((it,i)=>{it.key=key;it.i=i;const ar=it.ar||1.25,h=2.9,w=h/ar,x=cx-Wd/2,ry=PI/2;const second=!!(it.pairOf&&i>0&&rm.items[i-1].pair===it.pairOf),first=!!(it.pair&&rm.items[i+1]&&rm.items[i+1].pairOf===it.pair);
   let z,y=3.1;if(second){z=prevF.z-prevF.w/2-w/2-PG;y=3.1+h*EYE}else{if(i>0)zc-=5.5;z=zc;if(first){const w2=h/(rm.items[i+1].ar||1.25);z=zc+(w2+PG)/2;y=3.1-h*EYE;zc-=(w+w2)/2}}
   const tex=it.img?tl.load(it.img):artTex(it.h,i*97+key.length*13+7,ar);if(tex.anisotropy!==undefined)tex.anisotropy=4;
