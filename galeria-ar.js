@@ -8,9 +8,12 @@ const OBRAS = [
     { id: 'frequenz', titulo: 'Frequenz in Awareness', aspect: 1482 / 768 },
     { id: 'resolvxer', titulo: 'ResolVXer', aspect: 1057 / 768 },
     { id: 'heredado', titulo: 'Heredado e Iluminado', aspect: 987 / 768 },
-    { id: 'mia', titulo: 'Mía Queen', aspect: 881 / 768 }
+    { id: 'mia', titulo: 'Mía Queen', aspect: 881 / 768 },
+    { id: 'lovepain', titulo: 'Love/Pain', aspect: 1 },
+    { id: 'mindblown', titulo: 'Mindblown', aspect: 1 },
+    { id: 'thoughts', titulo: 'Thoughts', aspect: 1 }
 ];
-const V = '19';
+const V = '20';
 
 let busy = false;
 async function abrir() {
@@ -19,7 +22,7 @@ async function abrir() {
     ov.className = 'ar-overlay';
     ov.innerHTML = '<div class="ar-stage"></div>' +
         '<div class="ar-top"><span class="ar-title" aria-live="polite">Apunta a una obra</span><button type="button" class="ar-close" aria-label="Cerrar la cámara">Cerrar</button></div>' +
-        '<p class="ar-help">HANDFULL · MOUTHFULL · Bocallena · Frequenz · ResolVXer · Heredado · Mía Queen<br>Usa la pintura real o su imagen en otra pantalla.</p>' +
+        '<p class="ar-help">HANDFULL · MOUTHFULL · Bocallena · Frequenz · ResolVXer · Heredado · Mía Queen · Love/Pain · Mindblown · Thoughts<br>Usa la obra real o su imagen en otra pantalla.</p>' +
         '<p class="ar-status">Cargando la cámara…</p>';
     document.body.appendChild(ov); document.body.classList.add('sense-lock');
     const stage = ov.querySelector('.ar-stage'), title = ov.querySelector('.ar-title'), status = ov.querySelector('.ar-status');
