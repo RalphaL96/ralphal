@@ -13,7 +13,7 @@ const OBRAS = [
     { id: 'mindblown', titulo: 'Mindblown', aspect: 1 },
     { id: 'thoughts', titulo: 'Thoughts', aspect: 1 }
 ];
-const V = '20';
+const V = '21';
 
 let busy = false;
 async function abrir() {
